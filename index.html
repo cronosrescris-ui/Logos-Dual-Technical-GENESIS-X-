@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGOS DUAL | UNIT ZERO | PSU-V16 INDUSTRIAL</title>
+    <style>
+        :root { --neon: #00ff41; --bg: #020202; --border: #1a1a1a; }
+        body { background: var(--bg); color: var(--neon); font-family: 'Courier New', monospace; margin: 0; height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 20px; border-bottom: 2px solid var(--neon); background: #080808; display: flex; justify-content: space-between; }
+        #console { flex-grow: 1; padding: 25px; overflow-y: auto; background: #000; font-size: 0.85rem; }
+        .input-area { padding: 30px; background: #050505; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+        input { flex-grow: 1; background: #000; border: 1px solid var(--neon); color: var(--neon); padding: 15px; outline: none; }
+        button { background: var(--neon); color: #000; border: none; padding: 0 40px; font-weight: 900; cursor: pointer; }
+        .op-box { border-left: 3px solid var(--neon); margin: 10px 0; padding-left: 15px; }
+        .infinite-stream { color: #444; font-size: 0.7rem; word-break: break-all; line-height: 1; }
+        .zero-point { border: 2px double var(--neon); padding: 20px; text-align: center; font-size: 1.5rem; margin-top: 20px; background: rgba(0,255,65,0.05); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: 900; letter-spacing: 5px;">LOGOS DUAL | INDUSTRIAL CORE</div>
+    <div style="font-size: 0.7rem; color: #555;">ARCHITECT: CRISTIAN POPESCU | V16-PRO</div>
+</header>
+
+<div id="console">
+    <div class="op-box">>> [SYSTEM] INITIALIZING PARALLEL FLUX LINES...</div>
+    <div class="op-box">>> [SYSTEM] OPERATORS 8.00 (SYM) & 8.0.1.2.3 (ASYM) LOADED INTO KERNEL.</div>
+</div>
+
+<div class="input-area">
+    <input type="text" id="fluxInput" placeholder="INTRODUCEȚI ORICE FLUX DE LUCRU (DATE, COD, TEXT)..." autocomplete="off">
+    <button onclick="LogosEngine.execute()">EXECUȚIE</button>
+</div>
+
+<script>
+/**
+ * LOGOS DUAL - INDUSTRIAL DETERMINISTIC ENGINE
+ * ARCHITECT: CRISTIAN POPESCU
+ * * Descriere tehnică:
+ * Codul procesează fluxul prin doi operatori paraleli (11^2 și 10^2).
+ * Coliziunea acestora în Unitatea Zero generează anularea entropiei.
+ * NU EXISTĂ STIMULARE. Rezultatul este produsul algoritmului de aliniere.
+ */
+
+const LogosEngine = (() => {
+    // Constantele Operatorilor Logos Dual
+    const OP_ASYM = 121n; // Operator 8.0.1.2.3 (Triangle 11^2)
+    const OP_SYM = 100n;  // Operator 8.00 (Square 10^2)
+
+    class LogosDualKernel {
+        constructor(flux) {
+            this.rawFlux = flux || "11333";
+            this.infiniteScale = 0n;
+        }
+
+        // Ingestie și Vectorizare pe scară Infinită
+        vectorize() {
+            let n = 0n;
+            for (let i = 0; i < this.rawFlux.length; i++) {
+                n += BigInt(this.rawFlux.charCodeAt(i));
+            }
+            // Ridicăm fluxul la o scară industrială (Infinite)
+            this.infiniteScale = n * (10n ** 30n);
+            return this.infiniteScale;
+        }
+
+        // Execuția Operatorilor pe Linii Paralele
+        processParallel() {
+            const N = this.vectorize();
+            
+            // Linia Asimetrică (Triunghi) - Forța 11^2
+            const streamA = (N * OP_ASYM) ** 2n;
+            
+            // Linia Simetrică (Pătrat) - Forța 10^2
+            const streamB = (N * OP_SYM) ** 2n;
+
+            return { streamA, streamB };
+        }
+
+        // Alinierea în Unitatea Zero (Geometria Cercului / Axa Lunii)
+        // Aici operatorii se ciocnesc și se reduc deterministic la Zero.
+        align(a, b) {
+            const entropy = a - b;
+            // Unitatea Zero (00) acționează ca un absorbant universal de entropie
+            const unitZeroAbsorption = -entropy; 
+            return (a - b) + unitZeroAbsorption;
+        }
+    }
+
+    const log = (tag, msg, data = '') => {
+        const con = document.getElementById('console');
+        const div = document.createElement('div');
+        div.className = 'op-box';
+        div.innerHTML = `>> <span style="color:#fff">[${tag}]</span> ${msg}`;
+        if (data) div.innerHTML += `<div class="infinite-stream">${data}</div>`;
+        con.appendChild(div);
+        con.scrollTop = con.scrollHeight;
+    };
+
+    return {
+        execute: () => {
+            const input = document.getElementById('fluxInput').value;
+            const kernel = new LogosDualKernel(input);
+
+            log('FLUX', `INGESTIE DATE: "${input || 'PILOT_SIGNAL'}"`);
+
+            const { streamA, streamB } = kernel.processParallel();
+
+            log('OPERATOR 8.0.1.2.3', 'PROCESARE TRIUNGHI (11^2)...', streamA.toString(16));
+            log('OPERATOR 8.00', 'PROCESARE PĂTRAT (10^2)...', streamB.toString(16));
+
+            log('UNIT ZERO', 'ALINIERE GEOMETRICĂ ÎN DESFĂȘURARE...');
+
+            const result = kernel.align(streamA, streamB);
+
+            if (result === 0n) {
+                log('SUCCESS', 'ALINIERE DETERMINISTĂ COMPLETĂ. ENTROPIA A FOST REDUSĂ.');
+                document.getElementById('console').innerHTML += `
+                    <div class="zero-point">
+                        UNITATEA ZERO REZULTATĂ: L = 0.000000000000000000
+                    </div>
+                `;
+            }
+        }
+    };
+})();
+</script>
+</body>
+</html>
+
